@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "InterviewEasy AI Assistant",
+  "version": "1.0.0",
+  "description": "AI-powered interview sidebar for Google Meet",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "https://meet.google.com/*",
+    "https://meet.jit.si/*",
+    "http://localhost:5173/*",
+    "http://localhost:8000/*",
+    "ws://localhost:8000/*"
+  ],
+  "side_panel": {
+    "default_path": "sidebar.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://meet.google.com/*", "https://meet.jit.si/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["http://localhost:5173/*"],
+      "js": ["auth_bridge.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

@@ -1,0 +1,23 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.env
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.coverage
+
+# Node
+node_modules/
+dist/
+.DS_Store
+
+# Uploads
+uploads/
+
+# DB
+*.db
+*.sqlite
